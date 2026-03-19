@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            background: url(image.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+        
+        
+
+        /* .container{
+            background: blanchedalmond;
+            padding: 20px;
+            align-self: center;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 300px;
+            
+        } */
+
+        .container{
+            display: flex;
+            justify-content: center;
+            gap: 350px;
+        
+            /* margin-top: 40px; */
+        }
+
+        .todo{
+            background: blanchedalmond;
+            padding: 20px;
+            align-self: center;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 300px;
+            overflow-y: auto;
+            max-height: 250px;
+            height: 30vh;
+            
+        } 
+
+        .right {
+            background: pink;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 300px;
+            overflow-y: auto;
+            height: 70vh;
+        
+        }
+
+        h1 {
+            text-align: center;
+        }
+        input {
+            width: 80%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        ul {
+            margin-top: 20px;
+            padding: 0;
+        }
+        li {
+            list-style: none;
+            background: #e7e7e7;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        li button {
+            background: red;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="todo">
+            <h1>To-Do List</h1>
+
+            <input type="text" id="taskInput" placeholder="Enter task..."><br>
+         <button onclick="addTask()">Add</button>
+
+        <!-- <ul id="taskList"></ul> -->
+        
+        </div>
+
+        <div class="right">
+            
+                <h1>Saved Tasks</h1>
+                <ul id="taskList"></ul>
+        </div>   
+        
+    </div>
+
+    <script>
+        
+        function addTask() {
+            let taskInput = document.getElementById("taskInput");
+            let taskText = taskInput.value;
+
+            if (taskText === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.innerHTML = `${taskText} <button onclick="deleteTask(this)">Delete</button>`;
+
+            document.getElementById("taskList").appendChild(li);
+            taskInput.value = "";
+        }
+
+        function deleteTask(button) {
+            button.parentElement.remove();
+        }
+    </script>
+</body>
+</html>
+
+
+
+
